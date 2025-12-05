@@ -11,51 +11,55 @@ class LinuxQuiz {
                 score: 0, 
                 description: 'Parfait pour les débutants et utilisateurs généraux', 
                 icon: '🐧',
-                documentation: 'https://ubuntu.com/documentation'
+                // Option 1 : portail général des docs
+                // documentation: 'https://documentation.ubuntu.com',
+                // Option 2 : guide bureau directement (FR possible)
+                documentation: 'https://help.ubuntu.com/stable/ubuntu-help/' // Guide desktop officiel [web:6][web:22]
             },
             kali: { 
                 name: 'Kali Linux', 
                 score: 0, 
                 description: 'Idéal pour la sécurité et le pentesting', 
                 icon: '🔒',
-                documentation: 'https://www.kali.org/docs/'
+                documentation: 'https://www.kali.org/docs/' // Page docs officielle Kali [web:27][web:30]
             },
             debian: { 
                 name: 'Debian', 
                 score: 0, 
                 description: 'Stable et fiable pour serveurs et postes de travail', 
                 icon: '🛡️',
-                documentation: 'https://www.debian.org/doc/'
+                documentation: 'https://www.debian.org/doc/' // Portail doc Debian [web:23]
             },
             fedora: { 
                 name: 'Fedora', 
                 score: 0, 
                 description: 'Technologies récentes et développement', 
                 icon: '⚡',
-                documentation: 'https://docs.fedoraproject.org/'
+                documentation: 'https://docs.fedoraproject.org/' // Doc Fedora officielle [web:4]
             },
             arch: { 
                 name: 'Arch Linux', 
                 score: 0, 
                 description: 'Pour utilisateurs avancés et personnalisation', 
                 icon: '🎯',
-                documentation: 'https://wiki.archlinux.org/'
+                documentation: 'https://wiki.archlinux.org/' // Arch Wiki officiel [web:24]
             },
             mint: { 
                 name: 'Linux Mint', 
                 score: 0, 
                 description: 'Simple et familier, transition depuis Windows', 
                 icon: '🌿',
-                documentation: 'https://linuxmint.com/documentation.php'
+                documentation: 'https://linuxmint.com/documentation.php' // Page doc Mint (guides install, user, etc.) [web:11]
             },
             centos: { 
                 name: 'CentOS/RHEL', 
                 score: 0, 
                 description: 'Entreprises et environnements professionnels', 
                 icon: '💼',
-                documentation: 'https://access.redhat.com/documentation/'
+                documentation: 'https://access.redhat.com/documentation/' // Portail docs Red Hat / RHEL [web:32]
             }
         };
+        
     }
 
     getQuestions() {
@@ -461,5 +465,12 @@ function startQuizFromForm() {
 function closeQuizModal() {
     document.getElementById('quiz-modal').style.display = 'none';
     document.body.style.overflow = 'auto';
+}
+
+// Vérification que le script est bien chargé
+if (typeof openQuiz === 'function') {
+    console.log('✅ quiz.js chargé avec succès');
+} else {
+    console.error('❌ Erreur: quiz.js n\'a pas été chargé correctement');
 }
 
