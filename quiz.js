@@ -435,42 +435,102 @@ class LinuxQuiz {
 // Initialiser le quiz
 const quiz = new LinuxQuiz();
 
-// Fonctions globales pour les boutons
+// Fonctions pour gérer le quiz
 function openQuiz() {
-    document.getElementById('quiz-modal').style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-    showUserForm();
+    const modal = document.getElementById('quiz-modal');
+    if (modal) {
+        modal.style.display = 'flex';
+        document.body.style.overflow = 'hidden';
+        showUserForm();
+    } else {
+        console.error('❌ Erreur: Le modal quiz n\'a pas été trouvé');
+    }
 }
 
 function showUserForm() {
-    document.getElementById('user-form-container').style.display = 'flex';
-    document.getElementById('quiz-container').style.display = 'none';
+    const formContainer = document.getElementById('user-form-container');
+    const quizContainer = document.getElementById('quiz-container');
+    if (formContainer && quizContainer) {
+        formContainer.style.display = 'flex';
+        quizContainer.style.display = 'none';
+    }
 }
 
 function startQuizFromForm() {
-    const nom = document.getElementById('user-nom').value.trim();
-    const prenom = document.getElementById('user-prenom').value.trim();
+    const nomInput = document.getElementById('user-nom');
+    const prenomInput = document.getElementById('user-prenom');
+    
+    if (!nomInput || !prenomInput) {
+        console.error('❌ Erreur: Les champs du formulaire n\'ont pas été trouvés');
+        return;
+    }
+    
+    const nom = nomInput.value.trim();
+    const prenom = prenomInput.value.trim();
     
     if (!nom || !prenom) {
         alert('Veuillez remplir tous les champs');
         return;
     }
     
-    document.getElementById('user-form-container').style.display = 'none';
-    document.getElementById('quiz-container').style.display = 'block';
+    const formContainer = document.getElementById('user-form-container');
+    const quizContainer = document.getElementById('quiz-container');
     
-    quiz.startQuiz({ nom, prenom });
+    if (formContainer && quizContainer) {
+        formContainer.style.display = 'none';
+        quizContainer.style.display = 'block';
+        quiz.startQuiz({ nom, prenom });
+    }
 }
 
 function closeQuizModal() {
-    document.getElementById('quiz-modal').style.display = 'none';
-    document.body.style.overflow = 'auto';
+    const modal = document.getElementById('quiz-modal');
+    if (modal) {
+        modal.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    }
 }
 
-// Vérification que le script est bien chargé
-if (typeof openQuiz === 'function') {
-    console.log('✅ quiz.js chargé avec succès');
-} else {
-    console.error('❌ Erreur: quiz.js n\'a pas été chargé correctement');
+// Initialiser les event listeners après le chargement du DOM
+function initQuizEventListeners() {
+    // Bouton pour ouvrir le quiz
+    const openQuizBtn = document.getElementById('open-quiz-btn');
+    if (openQuizBtn) {
+        openQuizBtn.addEventListener('click', openQuiz);
+    } else {
+        console.warn('⚠️ Bouton "open-quiz-btn" non trouvé');
+    }
+    
+    // Bouton pour fermer le quiz
+    const closeQuizBtn = document.getElementById('close-quiz-btn');
+    if (closeQuizBtn) {
+        closeQuizBtn.addEventListener('click', closeQuizModal);
+    } else {
+        console.warn('⚠️ Bouton "close-quiz-btn" non trouvé');
+    }
+    
+    // Bouton pour démarrer le quiz depuis le formulaire
+    const startQuizBtn = document.getElementById('start-quiz-btn');
+    if (startQuizBtn) {
+        startQuizBtn.addEventListener('click', startQuizFromForm);
+    } else {
+        console.warn('⚠️ Bouton "start-quiz-btn" non trouvé');
+    }
 }
+
+// Attendre que le DOM soit chargé
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initQuizEventListeners);
+} else {
+    // Le DOM est déjà chargé
+    initQuizEventListeners();
+}
+
+// Exposer les fonctions globalement pour compatibilité (si nécessaire)
+window.openQuiz = openQuiz;
+window.closeQuizModal = closeQuizModal;
+window.startQuizFromForm = startQuizFromForm;
+
+// Vérification que le script est bien chargé
+console.log('✅ quiz.js chargé avec succès');
 

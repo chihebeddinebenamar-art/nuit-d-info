@@ -30,7 +30,7 @@
         <section class="hero">
             <h2 class="hero-title">Linux : L'Open Source au Service de l'Éducation</h2>
             <p class="hero-subtitle">Une solution durable, économique et performante pour les établissements scolaires</p>
-            <button class="quiz-button" onclick="openQuiz()">
+            <button class="quiz-button" id="open-quiz-btn">
                 <span>🎯</span>
                 Trouver ma Distribution Linux
             </button>
@@ -129,7 +129,7 @@
     <!-- Modal Quiz -->
     <div id="quiz-modal" class="quiz-modal">
         <div class="quiz-modal-content">
-            <button class="quiz-close" onclick="closeQuizModal()">&times;</button>
+            <button class="quiz-close" id="close-quiz-btn">&times;</button>
             
             <!-- Formulaire utilisateur -->
             <div id="user-form-container" class="user-form-container">
@@ -144,7 +144,7 @@
                         <label for="user-prenom">Prénom *</label>
                         <input type="text" id="user-prenom" placeholder="Votre prénom" required>
                     </div>
-                    <button class="btn-primary" onclick="startQuizFromForm()">Commencer le Quiz</button>
+                    <button class="btn-primary" id="start-quiz-btn">Commencer le Quiz</button>
                 </div>
             </div>
             
@@ -154,7 +154,7 @@
     </div>
 
     <script type="module" src="./main.js"></script>
-    <script src="./quiz.js" defer></script>
+    <script src="./quiz.js" defer onerror="console.error('❌ Erreur: Impossible de charger quiz.js. Vérifiez que le fichier existe et est accessible.');"></script>
 </body>
 </html>
 
