@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Linux pour l'Éducation - Open Source Durable</title>
+    <link rel="icon" href="data:,">
     <link rel="stylesheet" href="style.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -153,8 +154,27 @@
         </div>
     </div>
 
-    <script type="module" src="./main.js"></script>
-    <script src="./quiz.js" defer onerror="console.error('❌ Erreur: Impossible de charger quiz.js. Vérifiez que le fichier existe et est accessible.');"></script>
+    <!-- Charger quiz.js en premier, sans defer pour qu'il soit disponible immédiatement -->
+    <script src="quiz.js" onerror="console.error('❌ Erreur: Impossible de charger quiz.js. Vérifiez que le fichier existe et est accessible.');"></script>
+    <!-- Charger main.js après quiz.js -->
+    <script type="module" src="main.js"></script>
+    
+    <!-- Script de secours pour gérer le cas où quiz.js ne se charge pas -->
+    <script>
+        // Vérifier après un délai si quiz.js s'est chargé correctement
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                if (typeof window.openQuiz !== 'function') {
+                    console.error('❌ Erreur: quiz.js ne s\'est pas chargé correctement. Vérifiez que le fichier quiz.js existe et est accessible.');
+                    const openQuizBtn = document.getElementById('open-quiz-btn');
+                    if (openQuizBtn) {
+                        openQuizBtn.style.opacity = '0.5';
+                        openQuizBtn.title = 'Erreur: Le quiz ne peut pas être chargé. Vérifiez la console pour plus de détails.';
+                    }
+                }
+            }, 1000);
+        });
+    </script>
 </body>
 </html>
 

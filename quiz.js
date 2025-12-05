@@ -526,11 +526,14 @@ if (document.readyState === 'loading') {
     initQuizEventListeners();
 }
 
-// Exposer les fonctions globalement pour compatibilité (si nécessaire)
+// Exposer les fonctions globalement IMMÉDIATEMENT pour éviter les erreurs
+// Ceci doit être fait avant que le DOM soit chargé pour éviter les erreurs
 window.openQuiz = openQuiz;
 window.closeQuizModal = closeQuizModal;
 window.startQuizFromForm = startQuizFromForm;
+window.showUserForm = showUserForm;
 
 // Vérification que le script est bien chargé
 console.log('✅ quiz.js chargé avec succès');
+console.log('✅ openQuiz disponible:', typeof window.openQuiz === 'function');
 
