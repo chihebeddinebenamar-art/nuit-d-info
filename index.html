@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux pour l'Éducation - Open Source Durable</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Canvas 3D en arrière-plan -->
+    <div id="canvas-container"></div>
+    
+    <!-- Contenu principal -->
+    <div class="content-wrapper">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="#FFC107"/>
+                    <path d="M2 17L12 22L22 17V12L12 17L2 12V17Z" fill="#FFC107"/>
+                </svg>
+                <h1>Linux Education</h1>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h2 class="hero-title">Linux : L'Open Source au Service de l'Éducation</h2>
+            <p class="hero-subtitle">Une solution durable, économique et performante pour les établissements scolaires</p>
+            <button class="quiz-button" onclick="openQuiz()">
+                <span>🎯</span>
+                Trouver ma Distribution Linux
+            </button>
+        </section>
+
+        <!-- Sections de contenu -->
+        <section class="features">
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Économique</h3>
+                <p>Gratuit et open source, Linux réduit considérablement les coûts d'infrastructure informatique pour les établissements scolaires.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Sécurisé</h3>
+                <p>Une architecture robuste et une communauté active garantissent une sécurité optimale pour les données des élèves et enseignants.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">♻️</div>
+                <h3>Durable</h3>
+                <p>Compatible avec du matériel ancien, Linux prolonge la vie des équipements et réduit l'impact environnemental.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎓</div>
+                <h3>Éducatif</h3>
+                <p>Encourage l'apprentissage de l'informatique et développe les compétences techniques des étudiants.</p>
+            </div>
+        </section>
+
+        <!-- Catégories et Nécessités -->
+        <section class="categories">
+            <h2 class="section-title">Catégories et Nécessités</h2>
+            <div class="category-grid">
+                <div class="category-item">
+                    <h3>🏫 Écoles Primaires</h3>
+                    <ul>
+                        <li>Environnements graphiques simples et intuitifs</li>
+                        <li>Applications éducatives préinstallées</li>
+                        <li>Gestion centralisée des postes</li>
+                        <li>Contrôle parental intégré</li>
+                        <li>Support multi-langues</li>
+                    </ul>
+                </div>
+                <div class="category-item">
+                    <h3>🏛️ Collèges</h3>
+                    <ul>
+                        <li>Bureautique complète (LibreOffice)</li>
+                        <li>Outils de programmation (Python, Scratch)</li>
+                        <li>Environnements de développement</li>
+                        <li>Gestion de réseau simplifiée</li>
+                        <li>Ressources pédagogiques intégrées</li>
+                    </ul>
+                </div>
+                <div class="category-item">
+                    <h3>🎓 Lycées</h3>
+                    <ul>
+                        <li>Outils scientifiques avancés</li>
+                        <li>Environnements de développement complets</li>
+                        <li>Virtualisation et conteneurs</li>
+                        <li>Gestion de serveurs</li>
+                        <li>Préparation aux études supérieures</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Avantages -->
+        <section class="advantages">
+            <h2 class="section-title">Pourquoi Choisir Linux ?</h2>
+            <div class="advantages-grid">
+                <div class="advantage-item">
+                    <h4>Open Source</h4>
+                    <p>Code source accessible, modifiable et partagé librement. Transparence totale et indépendance des fournisseurs.</p>
+                </div>
+                <div class="advantage-item">
+                    <h4>Communauté Active</h4>
+                    <p>Une communauté mondiale de développeurs et utilisateurs qui offrent support et améliorations continues.</p>
+                </div>
+                <div class="advantage-item">
+                    <h4>Personnalisation</h4>
+                    <p>Adaptation complète aux besoins spécifiques de chaque établissement et niveau d'enseignement.</p>
+                </div>
+                <div class="advantage-item">
+                    <h4>Performance</h4>
+                    <p>Optimisé pour fonctionner efficacement même sur du matériel moins récent, maximisant l'investissement.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 Linux Education - Open Source pour un avenir durable</p>
+        </footer>
+    </div>
+
+    <!-- Modal Quiz -->
+    <div id="quiz-modal" class="quiz-modal">
+        <div class="quiz-modal-content">
+            <button class="quiz-close" onclick="closeQuizModal()">&times;</button>
+            
+            <!-- Formulaire utilisateur -->
+            <div id="user-form-container" class="user-form-container">
+                <div class="user-form">
+                    <h2>Bienvenue dans le Quiz Linux !</h2>
+                    <p class="form-subtitle">Remplissez vos coordonnées pour commencer</p>
+                    <div class="form-group">
+                        <label for="user-nom">Nom *</label>
+                        <input type="text" id="user-nom" placeholder="Votre nom" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user-prenom">Prénom *</label>
+                        <input type="text" id="user-prenom" placeholder="Votre prénom" required>
+                    </div>
+                    <button class="btn-primary" onclick="startQuizFromForm()">Commencer le Quiz</button>
+                </div>
+            </div>
+            
+            <!-- Container Quiz -->
+            <div id="quiz-container" class="quiz-container" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+    <script src="quiz.js"></script>
+</body>
+</html>
+
